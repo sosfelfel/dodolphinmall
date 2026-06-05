@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پاساژ دودلفین</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Tahoma, sans-serif; background:#f0f6ff; direction:rtl; }
+
+/* SPLASH */
+#splash {
+  position:fixed; inset:0; z-index:9999;
+  background:linear-gradient(135deg,#1e3a8a,#2563eb);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  transition: opacity 0.6s;
+}
+#splash .logo { font-size:80px; margin-bottom:16px; }
+#splash h1 { color:#fff; font-size:28px; margin-bottom:8px; }
+#splash p { color:#bfdbfe; font-size:14px; }
+#splash .dots { display:flex; gap:8px; margin-top:20px; }
+#splash .dot {
+  width:10px; height:10px; border-radius:50%;
+  background:rgba(255,255,255,0.6);
+}
+#splash .dot:nth-child(1) { animation: jmp 1s 0.0s infinite; }
+#splash .dot:nth-child(2) { animation: jmp 1s 0.2s infinite; }
+#splash .dot:nth-child(3) { animation: jmp 1s 0.4s infinite; }
+@keyframes jmp {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-10px); }
+}
+
+/* HEADER */
+#hdr {
+  background:linear-gradient(135deg,#1e3a8a,#2563eb);
+  padding:14px 16px 16px;
+  position:sticky; top:0; z-index:100;
+  box-shadow:0 4px 20px rgba(30,58,138,0.3);
+}
+.hdr-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.brand { display:flex; align-items:center; gap:10px; }
+.brand-logo { font-size:28px; }
+.brand-name { color:#fff; font-weight:700; font-size:16px; }
+.brand-sub { color:#bfdbfe; font-size:11px; }
+.langs { display:flex; gap:4px; }
+.lang {
+  background:rgba(255,255,255,0.15); color:#fff;
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:8px; padding:4px 10px; font-size:12px; cursor:pointer;
+  font-family:Tahoma,sans-serif;
+}
+.lang.act { background:#fff; color:#1e40af; font-weight:700; }
+.srch-wrap { position:relative; }
+.srch-inp {
+  width:100%; padding:10px 40px 10px 14px;
+  border-radius:12px; border:none; font-size:13px;
+  background:rgba(255,255,255,0.95);
+  font-family:Tahoma,sans-serif;
+}
+.srch-ico {
+  position:absolute; right:12px; top:50%;
+  transform:translateY(-50%); font-size:16px; pointer-events:none;
+}
+#srch-drop {
+  position:absolute; left:0; right:0; top:100%;
+  background:#fff; border-radius:0 0 12px 12px;
+  box-shadow:0 8px 24px rgba(37,99,235,0.15);
+  z-index:200; max-height:200px; overflow-y:auto;
+  display:none;
+}
+.srch-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 16px; border-bottom:1px solid #f0f7ff;
+  cursor:pointer; background:none; border:none; width:100%;
+  font-family:Tahoma,sans-serif; text-align:right;
+}
+.srch-item:hover { background:#f8faff; }
+
+/* BOTTOM NAV */
+#bnav {
+  position:fixed; bottom:0; left:0; right:0;
+  background:#fff; border-top:1px solid #e2e8f0;
+  display:flex; z-index:100;
+  box-shadow:0 -4px 16px rgba(37,99,235,0.08);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.bn {
+  flex:1; display:flex; flex-direction:column;
+  align-items:center; gap:3px;
+  padding:8px 4px 10px;
+  border:none; background:none;
+  font-size:10px; color:#94a3b8;
+  cursor:pointer; font-family:Tahoma,sans-serif;
+}
+.bn .ico { font-size:22px; line-height:1; }
+.bn.act { color:#2563eb; }
+.bn.act .ico {
+  background:#dbeafe; border-radius:10px;
+  padding:2px 8px; display:inline-block;
+}
+
+/* PAGE */
+#pg { padding:16px; padding-bottom:85px; min-height:80vh; }
+
+/* CARD */
+.card {
+  background:#fff; border-radius:16px;
+  box-shadow:0 2px 12px rgba(37,99,235,0.07);
+  margin-bottom:12px; overflow:hidden;
+}
+
+/* HOME GRID */
+.hgrid {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  margin-bottom:14px;
+}
+.mcrd {
+  background:#fff; border-radius:16px;
+  box-shadow:0 2px 12px rgba(37,99,235,0.07);
+  padding:20px 16px;
+  display:flex; flex-direction:column;
+  align-items:center; gap:8px;
+  border:none; cursor:pointer; width:100%;
+  font-family:Tahoma,sans-serif;
+  transition:transform 0.15s;
+}
+.mcrd:active { transform:scale(0.95); }
+.mcrd-ico {
+  width:54px; height:54px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:26px;
+}
+.mcrd-lbl { font-weight:700; font-size:13px; }
+
+/* OFFER MINI */
+.ofr-strip { display:flex; gap:10px; overflow-x:auto; padding-bottom:4px; }
+.ofr-mini {
+  min-width:140px; flex-shrink:0;
+  background:linear-gradient(135deg,#fef3c7,#fde68a);
+  border-radius:12px; padding:12px;
+}
+.ofr-pct {
+  background:#d97706; color:#fff;
+  border-radius:20px; padding:2px 8px;
+  font-size:11px; font-weight:700;
+  display:inline-block; margin-bottom:6px;
+}
+.ofr-shop { font-weight:700; font-size:12px; color:#1f2937; }
+.ofr-desc { font-size:11px; color:#4b5563; margin-top:4px; }
+
+/* SECTION HEADER */
+.shdr {
+  display:flex; align-items:center;
+  gap:10px; margin-bottom:16px;
+}
+.shdr-title { font-weight:700; color:#1e3a8a; font-size:15px; }
+.btn-back {
+  background:none; border:1.5px solid #93c5fd;
+  color:#2563eb; border-radius:10px;
+  padding:7px 14px; font-size:12px; cursor:pointer;
+  font-family:Tahoma,sans-serif;
+}
+
+/* TABS */
+.tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:12px; }
+.tab {
+  padding:7px 14px; border-radius:10px;
+  border:1.5px solid #bfdbfe; background:#fff;
+  font-size:12px; cursor:pointer; flex-shrink:0;
+  font-family:Tahoma,sans-serif; white-space:nowrap;
+}
+.tab.act { background:#1e40af; color:#fff; border-color:#1e40af; }
+
+/* SHOP CARD */
+.sc-img { width:100%; height:130px; object-fit:cover; display:block; }
+.sc-body { padding:14px; }
+.sc-top { display:flex; gap:12px; align-items:flex-start; }
+.sc-ico {
+  width:46px; height:46px; border-radius:12px;
+  background:#eff6ff; display:flex; align-items:center;
+  justify-content:center; font-size:24px; flex-shrink:0;
+}
+.sc-info { flex:1; min-width:0; }
+.sc-name { font-weight:700; font-size:14px; color:#1f2937; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sc-cat { color:#3b82f6; font-size:11px; margin-top:2px; }
+.sc-loc { color:#6b7280; font-size:11px; margin-top:4px; }
+.sc-right { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; }
+.badge-o { background:#dcfce7; color:#166534; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+.badge-c { background:#fee2e2; color:#991b1b; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+.sc-bot { display:flex; align-items:center; justify-content:space-between; margin-top:12px; padding-top:10px; border-top:1px solid #f0f7ff; }
+.sc-meta { font-size:11px; color:#6b7280; line-height:1.7; }
+.sc-stars { display:flex; gap:2px; }
+.star { font-size:20px; color:#d1d5db; background:none; border:none; cursor:pointer; padding:0; line-height:1; }
+.star.on { color:#f59e0b; }
+.sc-rate { font-size:11px; color:#f59e0b; margin-top:2px; text-align:center; }
+.btn-share {
+  background:none; border:1.5px solid #93c5fd;
+  color:#2563eb; border-radius:8px;
+  padding:3px 8px; font-size:11px; cursor:pointer;
+  font-family:Tahoma,sans-serif;
+}
+
+/* SERVICE */
+.svc { display:flex; gap:12px; align-items:center; padding:14px; }
+.svc-ico {
+  width:50px; height:50px; border-radius:12px;
+  background:#f0f9ff; display:flex; align-items:center;
+  justify-content:center; font-size:26px; flex-shrink:0;
+}
+.svc-name { font-weight:700; font-size:14px; color:#1f2937; }
+.svc-info { font-size:11px; color:#6b7280; margin-top:3px; line-height:1.7; }
+
+/* OFFER FULL */
+.ofr { display:flex; gap:12px; align-items:flex-start; padding:16px; border-right:4px solid #f59e0b; }
+.ofr-info { flex:1; }
+.ofr-name { font-weight:700; font-size:14px; color:#1f2937; }
+.ofr-d { font-size:12px; color:#4b5563; margin-top:4px; }
+.ofr-exp { font-size:11px; color:#9ca3af; margin-top:4px; }
+.ofr-badge {
+  background:#f59e0b; color:#fff;
+  border-radius:12px; padding:10px 14px;
+  text-align:center; flex-shrink:0; min-width:62px;
+}
+.ofr-big { font-size:22px; font-weight:700; }
+.ofr-sm { font-size:10px; }
+
+/* FAC */
+.fac-hdr { font-weight:700; color:#1e40af; font-size:13px; margin:16px 0 8px; }
+.fac { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
+.fac-name { font-weight:500; font-size:13px; color:#1f2937; }
+.fac-loc { font-size:11px; color:#6b7280; }
+.fac-fl { background:#eff6ff; color:#1d4ed8; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+
+/* MAP */
+.mgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.mcell {
+  border-radius:8px; padding:6px 4px;
+  text-align:center; cursor:pointer;
+}
+.mcell-o { background:#dbeafe; border:1.5px solid #93c5fd; }
+.mcell-c { background:#f3f4f6; border:1.5px solid #e5e7eb; }
+.mcell-s { background:#ecfdf5; border:1.5px solid #6ee7b7; }
+.mcell-ico { font-size:16px; }
+.mcell-n { font-size:9px; color:#374151; margin-top:2px; line-height:1.3; }
+.mcell-p { font-size:8px; color:#6b7280; }
+.legend { display:flex; gap:14px; justify-content:center; font-size:11px; color:#6b7280; margin-top:12px; }
+.leg { display:inline-block; width:10px; height:10px; border-radius:2px; margin-left:4px; }
+
+/* STAT */
+.sgrid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+.scrd { padding:16px; text-align:center; }
+.scrd-ico { font-size:28px; margin-bottom:4px; }
+.scrd-val { font-weight:700; color:#2563eb; font-size:22px; }
+.scrd-lbl { font-size:11px; color:#6b7280; }
+
+/* ADMIN */
+.adm-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.adm-title { font-weight:700; color:#1e3a8a; font-size:15px; }
+.btn-red { background:#ef4444; color:#fff; border:none; border-radius:10px; padding:7px 14px; font-size:12px; cursor:pointer; font-family:Tahoma,sans-serif; }
+.adm-row { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; }
+.adm-name { font-weight:500; font-size:13px; color:#1f2937; }
+.adm-sub { font-size:11px; color:#9ca3af; }
+.adm-btns { display:flex; gap:6px; }
+.btn-e { background:none; border:1.5px solid #93c5fd; color:#2563eb; border-radius:8px; padding:5px 10px; font-size:11px; cursor:pointer; font-family:Tahoma,sans-serif; }
+.btn-d { background:#ef4444; color:#fff; border:none; border-radius:8px; padding:5px 10px; font-size:11px; cursor:pointer; font-family:Tahoma,sans-serif; }
+
+/* FORM */
+.form { border:2px solid #93c5fd !important; padding:16px; margin-bottom:12px; }
+.inp {
+  border:1.5px solid #bfdbfe; border-radius:10px;
+  padding:9px 12px; font-size:13px; width:100%;
+  margin-bottom:8px; outline:none;
+  font-family:Tahoma,sans-serif;
+}
+.inp:focus { border-color:#2563eb; }
+.frow { display:flex; gap:8px; }
+.btn-sv { background:#2563eb; color:#fff; border:none; border-radius:10px; padding:9px; font-size:13px; flex:1; cursor:pointer; font-family:Tahoma,sans-serif; }
+.btn-cn { background:none; border:1.5px solid #93c5fd; color:#2563eb; border-radius:10px; padding:9px; font-size:13px; flex:1; cursor:pointer; font-family:Tahoma,sans-serif; }
+.btn-add { background:#2563eb; color:#fff; border:none; border-radius:10px; padding:10px; font-size:13px; width:100%; margin-bottom:12px; cursor:pointer; font-family:Tahoma,sans-serif; }
+
+/* LOGIN */
+.lbox { max-width:320px; margin:0 auto; padding:28px; }
+.lico { text-align:center; font-size:44px; margin-bottom:12px; }
+.ltitle { text-align:center; font-weight:700; color:#1e3a8a; font-size:16px; margin-bottom:18px; }
+.lerr { color:#ef4444; font-size:12px; text-align:center; margin-bottom:8px; display:none; }
+.lhint { text-align:center; font-size:11px; color:#9ca3af; margin-top:10px; }
+
+/* MISC */
+.empty { text-align:center; color:#9ca3af; padding:50px 0; font-size:14px; }
+.ph { font-size:13px; color:#374151; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.sec-sep { border:none; border-top:1px solid #f0f7ff; margin:10px 0; }
+.ob { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.ob-lbl { font-weight:700; color:#1e3a8a; font-size:13px; }
+.ob-lnk { background:none; border:none; color:#3b82f6; font-size:12px; cursor:pointer; font-family:Tahoma,sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="logo">🐬</div>
+  <h1>پاساژ دودلفین</h1>
+  <p>خوش آمدید 🌟</p>
+  <div class="dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div id="hdr">
+  <div class="hdr-top">
+    <div class="brand">
+      <div class="brand-logo">🐬</div>
+      <div>
+        <div class="brand-name">پاساژ دودلفین</div>
+        <div class="brand-sub">مقصد خرید شما در قلب شهر</div>
+      </div>
+    </div>
+    <div class="langs">
+      <button class="lang act" onclick="setLang('fa')">FA</button>
+      <button class="lang" onclick="setLang('en')">EN</button>
+      <button class="lang" onclick="setLang('ar')">AR</button>
+    </div>
+  </div>
+  <div class="srch-wrap">
+    <input class="srch-inp" id="srch" placeholder="جستجو..." oninput="onSearch(this.value)">
+    <span class="srch-ico">🔍</span>
+    <div id="srch-drop"></div>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div id="pg"></div>
+
+<!-- BOTTOM NAV -->
+<div id="bnav">
+  <button class="bn act" id="bn-home" onclick="go('home')">
+    <span class="ico">🏠</span>خانه
+  </button>
+  <button class="bn" id="bn-shops" onclick="go('shops')">
+    <span class="ico">🏪</span><span id="lbl-shops">صنوف</span>
+  </button>
+  <button class="bn" id="bn-map" onclick="go('map')">
+    <span class="ico">🗺️</span><span id="lbl-map">نقشه</span>
+  </button>
+  <button class="bn" id="bn-offers" onclick="go('offers')">
+    <span class="ico">🎯</span><span id="lbl-offers">آفرها</span>
+  </button>
+  <button class="bn" id="bn-about" onclick="go('about')">
+    <span class="ico">ℹ️</span><span id="lbl-about">درباره</span>
+  </button>
+</div>
+
+<script>
+// =========================================
+// DATA
+// =========================================
+var CATS = [
+  {id:"men",   n:"پوشاک آقایان",   e:"👔"},
+  {id:"women", n:"پوشاک بانوان",   e:"👗"},
+  {id:"kids",  n:"پوشاک کودک",    e:"🧒"},
+  {id:"shoes", n:"کیف و کفش",     e:"👜"},
+  {id:"cosm",  n:"لوازم آرایشی",  e:"💄"},
+  {id:"toys",  n:"اسباب‌بازی",    e:"🧸"},
+  {id:"gold",  n:"طلا و جواهر",   e:"💍"},
+  {id:"elec",  n:"الکترونیک",     e:"📱"},
+  {id:"home",  n:"لوازم خانگی",   e:"🏠"},
+  {id:"sport", n:"ورزشی",         e:"⚽"},
+  {id:"stat",  n:"لوازم‌التحریر", e:"📚"},
+  {id:"food",  n:"مواد غذایی",    e:"🛒"}
+];
+
+var SHOPS = [
+  {id:1,  n:"پوشاک مدرن",            c:"men",   f:1, p:"A-101", h:"10-21", ph:"031-111-1001", r:4.2, rc:15},
+  {id:2,  n:"بوتیک ستاره",           c:"women", f:1, p:"A-103", h:"10-21", ph:"031-111-1003", r:4.7, rc:32},
+  {id:3,  n:"دنیای کودک",            c:"kids",  f:2, p:"B-201", h:"10-20", ph:"031-111-2001", r:4.5, rc:21},
+  {id:4,  n:"کیف و کفش پرستیژ",     c:"shoes", f:1, p:"A-115", h:"10-21", ph:"031-111-1015", r:4.1, rc:18},
+  {id:5,  n:"زیبایی گلد",            c:"cosm",  f:2, p:"B-210", h:"10-21", ph:"031-111-2010", r:4.8, rc:44},
+  {id:6,  n:"اسباب‌بازی رنگین‌کمان", c:"toys",  f:3, p:"C-302", h:"10-20", ph:"031-111-3002", r:4.3, rc:27},
+  {id:7,  n:"طلا و جواهر نور",       c:"gold",  f:1, p:"A-120", h:"10-20", ph:"031-111-1020", r:4.6, rc:12},
+  {id:8,  n:"دیجیتال پلاس",          c:"elec",  f:3, p:"C-310", h:"10-21", ph:"031-111-3010", r:4.0, rc:9 },
+  {id:9,  n:"خانه مدرن",             c:"home",  f:2, p:"B-225", h:"10-20", ph:"031-111-2025", r:4.4, rc:16},
+  {id:10, n:"ورزش و سلامت",          c:"sport", f:3, p:"C-315", h:"10-21", ph:"031-111-3015", r:4.2, rc:11},
+  {id:11, n:"پوشاک آلفا",            c:"men",   f:2, p:"B-205", h:"10-21", ph:"031-111-2005", r:3.9, rc:8 },
+  {id:12, n:"مد و استایل",            c:"women", f:3, p:"C-320", h:"10-21", ph:"031-111-3020", r:4.6, rc:29}
+];
+
+var SVCS = [
+  {id:1, n:"کافه دودلفین",     f:1, p:"A-130", h:"8-22",  ph:"031-222-1001", e:"☕"},
+  {id:2, n:"رستوران سفره آرا", f:2, p:"B-230", h:"11-22", ph:"031-222-2001", e:"🍽️"},
+  {id:3, n:"آرایشگاه مدرن",   f:1, p:"A-125", h:"9-21",  ph:"031-222-1002", e:"💈"},
+  {id:4, n:"باجه اطلاعات",    f:1, p:"A-001", h:"8-22",  ph:"031-222-0001", e:"ℹ️"},
+  {id:5, n:"خشکشویی نظیف",   f:3, p:"C-305", h:"9-20",  ph:"031-222-3001", e:"👕"},
+  {id:6, n:"عینک‌سازی بینا",  f:2, p:"B-215", h:"10-21", ph:"031-222-2002", e:"👓"}
+];
+
+var FACS = [
+  {t:"atm",       n:"ATM بانک ملت",     f:1, l:"ورودی اصلی",        e:"🏧"},
+  {t:"atm",       n:"ATM بانک صادرات",  f:2, l:"کنار رستوران",      e:"🏧"},
+  {t:"escalator", n:"پله برقی ۱",       f:1, l:"وسط پاساژ",         e:"🔼"},
+  {t:"escalator", n:"پله برقی ۲",       f:2, l:"جناح غربی",         e:"🔼"},
+  {t:"restroom",  n:"سرویس بهداشتی",   f:1, l:"ورودی شمالی",       e:"🚻"},
+  {t:"restroom",  n:"سرویس بهداشتی",   f:2, l:"انتهای راهرو",      e:"🚻"},
+  {t:"restroom",  n:"سرویس بهداشتی",   f:3, l:"کنار استراحتگاه",   e:"🚻"},
+  {t:"parking",   n:"پارکینگ زیرزمین", f:0, l:"ظرفیت ۲۰۰ خودرو",  e:"🅿️"},
+  {t:"security",  n:"نگهبانی",         f:1, l:"ورودی اصلی",        e:"🛡️"}
+];
+
+var OFFERS = [
+  {id:1, s:"بوتیک ستاره",   d:"تخفیف پوشاک تابستانه",      pct:30, exp:"۱۴۰۳/۰۵/۳۱"},
+  {id:2, s:"زیبایی گلد",    d:"خرید بالای ۵۰۰ هزار تومان", pct:20, exp:"۱۴۰۳/۰۶/۱۵"},
+  {id:3, s:"دیجیتال پلاس",  d:"تخفیف لوازم جانبی",         pct:15, exp:"۱۴۰۳/۰۵/۲۸"},
+  {id:4, s:"پوشاک مدرن",   d:"فروش ویژه تابستانه",         pct:25, exp:"۱۴۰۳/۰۶/۰۱"}
+];
+
+var VIDS = [
+  {id:1, n:"معرفی پاساژ دودلفین",   u:"https://www.youtube.com/embed/dQw4w9WgXcQ"},
+  {id:2, n:"جشنواره خرید تابستانه", u:"https://www.youtube.com/embed/dQw4w9WgXcQ"}
+];
+
+var ABOUT = {
+  b:"۱۳۸۵", tot:"۱۲۰+",
+  ph:"031-333-0000",
+  addr:"اصفهان، خیابان سعادت‌آباد، پاساژ دودلفین",
+  desc:"پاساژ دودلفین با بیش از ۱۲۰ واحد تجاری در ۳ طبقه، یکی از بزرگ‌ترین مراکز خرید استان اصفهان است."
+};
+
+// =========================================
+// STATE
+// =========================================
+var pg   = "home";
+var lang = "fa";
+var fCat = "all";
+var fFlr = "all";
+var mFlr = 1;
+var aTab = "shops";
+var isAdm= false;
+var nwSh = false;
+var nwVd = false;
+var nwOf = false;
+var edId = null;
+
+// =========================================
+// LABELS
+// =========================================
+var L = {
+  fa: {
+    back:"بازگشت", shops:"راهنمای صنوف", services:"خدمات",
+    facilities:"امکانات", map:"نقشه طبقات", videos:"کلیپ‌ها",
+    about:"درباره پاساژ", admin:"مدیریت", offers:"پیشنهادات ویژه",
+    floor:"طبقه", allFlr:"همه طبقات", allCat:"همه صنوف",
+    open:"باز", closed:"بسته", panel:"پنل مدیریت",
+    mSh:"مغازه‌ها", mVd:"کلیپ‌ها", mOf:"پیشنهادات",
+    save:"ذخیره", cancel:"لغو", add:"افزودن", edit:"ویرایش", del:"حذف",
+    pass:"رمز عبور", login:"ورود", badpw:"رمز اشتباه است", logout:"خروج",
+    noRes:"نتیجه‌ای یافت نشد",
+    atm:"ATM", escalator:"پله برقی", restroom:"سرویس بهداشتی",
+    parking:"پارکینگ", security:"نگهبانی",
+    founded:"سال تأسیس", totalU:"تعداد واحدها", contact:"اطلاعات تماس",
+    disc:"تخفیف", seeAll:"مشاهده همه"
+  },
+  en: {
+    back:"Back", shops:"Shops", services:"Services",
+    facilities:"Facilities", map:"Floor Map", videos:"Videos",
+    about:"About", admin:"Admin", offers:"Special Offers",
+    floor:"Floor", allFlr:"All Floors", allCat:"All",
+    open:"Open", closed:"Closed", panel:"Admin Panel",
+    mSh:"Shops", mVd:"Videos", mOf:"Offers",
+    save:"Save", cancel:"Cancel", add:"Add", edit:"Edit", del:"Delete",
+    pass:"Password", login:"Login", badpw:"Wrong password", logout:"Logout",
+    noRes:"No results",
+    atm:"ATM", escalator:"Escalator", restroom:"Restroom",
+    parking:"Parking", security:"Security",
+    founded:"Founded", totalU:"Total Units", contact:"Contact",
+    disc:"OFF", seeAll:"See all"
+  },
+  ar: {
+    back:"رجوع", shops:"المحلات", services:"الخدمات",
+    facilities:"المرافق", map:"الخريطة", videos:"فيديو",
+    about:"عن الممر", admin:"الإدارة", offers:"عروض",
+    floor:"طابق", allFlr:"الكل", allCat:"الكل",
+    open:"مفتوح", closed:"مغلق", panel:"الإدارة",
+    mSh:"المحلات", mVd:"الفيديو", mOf:"العروض",
+    save:"حفظ", cancel:"إلغاء", add:"إضافة", edit:"تعديل", del:"حذف",
+    pass:"كلمة المرور", login:"دخول", badpw:"كلمة المرور خاطئة", logout:"خروج",
+    noRes:"لا نتائج",
+    atm:"صراف آلي", escalator:"سلم متحرك", restroom:"دورة مياه",
+    parking:"موقف", security:"الأمن",
+    founded:"التأسيس", totalU:"الوحدات", contact:"التواصل",
+    disc:"خصم", seeAll:"عرض الكل"
+  }
+};
+
+function lb(k) { return (L[lang] && L[lang][k]) ? L[lang][k] : k; }
+
+// =========================================
+// HELPERS
+// =========================================
+function isOpen(h) {
+  if (!h) return false;
+  var parts = h.split("-");
+  if (parts.length < 2) return false;
+  var now = new Date().getHours();
+  var s = parseInt(parts[0], 10);
+  var e = parseInt(parts[1], 10);
+  return (now >= s && now < e);
+}
+
+function getCat(id) {
+  for (var i = 0; i < CATS.length; i++) {
+    if (CATS[i].id === id) return CATS[i];
+  }
+  return {e:"🏪", n:""};
+}
+
+function escHtml(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+// =========================================
+// RENDER
+// =========================================
+function render() {
+  var el = document.getElementById("pg");
+  var html = "";
+
+  if      (pg === "home")       html = renderHome();
+  else if (pg === "shops")      html = renderShops();
+  else if (pg === "services")   html = renderServices();
+  else if (pg === "facilities") html = renderFacilities();
+  else if (pg === "map")        html = renderMap();
+  else if (pg === "videos")     html = renderVideos();
+  else if (pg === "about")      html = renderAbout();
+  else if (pg === "offers")     html = renderOffers();
+  else if (pg === "admin")      html = isAdm ? renderAdmin() : renderLogin();
+
+  el.innerHTML = html;
+  window.scrollTo(0, 0);
+
+  // update bottom nav
+  var pages = ["home","shops","map","offers","about"];
+  for (var i = 0; i < pages.length; i++) {
+    var btn = document.getElementById("bn-" + pages[i]);
+    if (btn) {
+      btn.className = "bn" + (pg === pages[i] ? " act" : "");
+    }
+  }
+
+  // hide bnav on admin
+  document.getElementById("bnav").style.display = pg === "admin" ? "none" : "flex";
+}
+
+// ---- HOME ----
+function renderHome() {
+  var items = [
+    {k:"shops",    e:"🏪", c:"#2563eb"},
+    {k:"services", e:"🛎️", c:"#0891b2"},
+    {k:"offers",   e:"🎯", c:"#d97706"},
+    {k:"facilities",e:"🏧",c:"#7c3aed"},
+    {k:"map",      e:"🗺️", c:"#059669"},
+    {k:"videos",   e:"🎬", c:"#db2777"},
+    {k:"about",    e:"ℹ️",  c:"#475569"},
+    {k:"admin",    e:"⚙️", c:"#374151"}
+  ];
+  var g = '<div class="hgrid">';
+  for (var i = 0; i < items.length; i++) {
+    var x = items[i];
+    g += '<button class="mcrd" onclick="go(\'' + x.k + '\')">'
+       + '<div class="mcrd-ico" style="background:' + x.c + '22">' + x.e + '</div>'
+       + '<span class="mcrd-lbl" style="color:' + x.c + '">' + lb(x.k) + '</span>'
+       + '</button>';
+  }
+  g += '</div>';
+
+  var ob = "";
+  if (OFFERS.length > 0) {
+    var strip = "";
+    for (var j = 0; j < Math.min(OFFERS.length, 3); j++) {
+      var o = OFFERS[j];
+      strip += '<div class="ofr-mini">'
+             + '<span class="ofr-pct">' + o.pct + '% ' + lb("disc") + '</span>'
+             + '<div class="ofr-shop">' + escHtml(o.s) + '</div>'
+             + '<div class="ofr-desc">' + escHtml(o.d) + '</div>'
+             + '</div>';
+    }
+    ob = '<div class="card" style="padding:14px">'
+       + '<div class="ob"><span class="ob-lbl">' + lb("offers") + '</span>'
+       + '<button class="ob-lnk" onclick="go(\'offers\')">' + lb("seeAll") + ' \u2190</button></div>'
+       + '<div class="ofr-strip">' + strip + '</div></div>';
+  }
+
+  return g + ob;
+}
+
+// ---- SHOPS ----
+function renderShops() {
+  var ctabs = '<div class="tabs">'
+    + '<button class="tab' + (fCat === "all" ? " act" : "") + '" onclick="setFCat(\'all\')">' + lb("allCat") + '</button>';
+  for (var i = 0; i < CATS.length; i++) {
+    ctabs += '<button class="tab' + (fCat === CATS[i].id ? " act" : "") + '" onclick="setFCat(\'' + CATS[i].id + '\')">'
+           + CATS[i].e + ' ' + CATS[i].n + '</button>';
+  }
+  ctabs += '</div>';
+
+  var ftabs = '<div class="tabs">'
+    + '<button class="tab' + (fFlr === "all" ? " act" : "") + '" onclick="setFFlr(\'all\')">' + lb("allFlr") + '</button>'
+    + '<button class="tab' + (fFlr === "1" ? " act" : "") + '" onclick="setFFlr(\'1\')">' + lb("floor") + ' 1</button>'
+    + '<button class="tab' + (fFlr === "2" ? " act" : "") + '" onclick="setFFlr(\'2\')">' + lb("floor") + ' 2</button>'
+    + '<button class="tab' + (fFlr === "3" ? " act" : "") + '" onclick="setFFlr(\'3\')">' + lb("floor") + ' 3</button>'
+    + '</div>';
+
+  var cards = "";
+  var count = 0;
+  for (var j = 0; j < SHOPS.length; j++) {
+    var s = SHOPS[j];
+    if ((fCat !== "all" && s.c !== fCat) || (fFlr !== "all" && s.f !== parseInt(fFlr))) continue;
+    cards += shopCard(s);
+    count++;
+  }
+  if (count === 0) cards = '<div class="empty">' + lb("noRes") + '</div>';
+
+  return shdr(lb("shops")) + ctabs + ftabs + cards;
+}
+
+function shopCard(s) {
+  var cat = getCat(s.c);
+  var open = isOpen(s.h);
+  var badge = open
+    ? '<span class="badge-o">' + lb("open") + '</span>'
+    : '<span class="badge-c">' + lb("closed") + '</span>';
+
+  var stars = '<div class="sc-stars">';
+  for (var i = 1; i <= 5; i++) {
+    stars += '<button class="star' + (i <= Math.round(s.r) ? " on" : "") + '" onclick="doRate(' + s.id + ',' + i + ')">★</button>';
+  }
+  stars += '</div>';
+
+  // Use colored gradient as image placeholder
+  var colors = ["#dbeafe","#dcfce7","#fce7f3","#fef3c7","#ede9fe","#e0f2fe"];
+  var bg = colors[s.id % colors.length];
+  var imgDiv = '<div style="width:100%;height:120px;background:' + bg
+    + ';display:flex;align-items:center;justify-content:center;font-size:56px">'
+    + cat.e + '</div>';
+
+  return '<div class="card" style="margin-bottom:12px">'
+    + imgDiv
+    + '<div class="sc-body">'
+    + '<div class="sc-top">'
+    + '<div class="sc-ico">' + cat.e + '</div>'
+    + '<div class="sc-info">'
+    + '<div class="sc-name">' + escHtml(s.n) + '</div>'
+    + '<div class="sc-cat">' + cat.n + '</div>'
+    + '<div class="sc-loc">📍 ' + lb("floor") + ' ' + s.f + ' — ' + s.p + '</div>'
+    + '</div>'
+    + '<div class="sc-right">' + badge
+    + '<button class="btn-share" onclick="doShare(' + s.id + ')">📤</button>'
+    + '</div></div>'
+    + '<div class="sc-bot">'
+    + '<div class="sc-meta">⏰ ' + s.h + ' &nbsp; 📞 ' + s.ph
+    + '<br>★ ' + s.r + ' (' + s.rc + ' نظر)</div>'
+    + stars + '</div></div></div>';
+}
+
+// ---- SERVICES ----
+function renderServices() {
+  var html = shdr(lb("services"));
+  for (var i = 0; i < SVCS.length; i++) {
+    var s = SVCS[i];
+    var open = isOpen(s.h);
+    var badge = open
+      ? '<span class="badge-o">' + lb("open") + '</span>'
+      : '<span class="badge-c">' + lb("closed") + '</span>';
+    html += '<div class="card" style="margin-bottom:12px">'
+          + '<div class="svc">'
+          + '<div class="svc-ico">' + s.e + '</div>'
+          + '<div style="flex:1">'
+          + '<div class="svc-name">' + escHtml(s.n) + '</div>'
+          + '<div class="svc-info">📍 ' + lb("floor") + ' ' + s.f + ' — ' + s.p
+          + '<br>⏰ ' + s.h + ' &nbsp; 📞 ' + s.ph + '</div></div>'
+          + badge + '</div></div>';
+  }
+  return html;
+}
+
+// ---- OFFERS ----
+function renderOffers() {
+  var html = shdr(lb("offers"));
+  if (OFFERS.length === 0) return html + '<div class="empty">پیشنهادی موجود نیست</div>';
+  for (var i = 0; i < OFFERS.length; i++) {
+    var o = OFFERS[i];
+    html += '<div class="card" style="margin-bottom:12px">'
+          + '<div class="ofr">'
+          + '<div class="ofr-info">'
+          + '<div class="ofr-name">' + escHtml(o.s) + '</div>'
+          + '<div class="ofr-d">' + escHtml(o.d) + '</div>'
+          + '<div class="ofr-exp">📅 ' + o.exp + '</div></div>'
+          + '<div class="ofr-badge">'
+          + '<div class="ofr-big">' + o.pct + '%</div>'
+          + '<div class="ofr-sm">' + lb("disc") + '</div></div>'
+          + '</div></div>';
+  }
+  return html;
+}
+
+// ---- FACILITIES ----
+function renderFacilities() {
+  var html = shdr(lb("facilities"));
+  var types = ["atm","escalator","restroom","parking","security"];
+  for (var ti = 0; ti < types.length; ti++) {
+    var type = types[ti];
+    var items = [];
+    for (var i = 0; i < FACS.length; i++) {
+      if (FACS[i].t === type) items.push(FACS[i]);
+    }
+    if (!items.length) continue;
+    html += '<div class="fac-hdr">' + items[0].e + ' ' + lb(type) + '</div>';
+    for (var j = 0; j < items.length; j++) {
+      var f = items[j];
+      var fl = f.f > 0 ? lb("floor") + " " + f.f : "زیرزمین";
+      html += '<div class="card" style="margin-bottom:8px">'
+            + '<div class="fac">'
+            + '<div><div class="fac-name">' + escHtml(f.n) + '</div>'
+            + '<div class="fac-loc">' + fl + ' — ' + f.l + '</div></div>'
+            + '<span class="fac-fl">' + fl + '</span>'
+            + '</div></div>';
+    }
+  }
+  return html;
+}
+
+// ---- MAP ----
+function renderMap() {
+  var ftabs = '<div class="tabs">'
+    + '<button class="tab' + (mFlr === 1 ? " act" : "") + '" onclick="setMFlr(1)" style="flex:1">' + lb("floor") + ' 1</button>'
+    + '<button class="tab' + (mFlr === 2 ? " act" : "") + '" onclick="setMFlr(2)" style="flex:1">' + lb("floor") + ' 2</button>'
+    + '<button class="tab' + (mFlr === 3 ? " act" : "") + '" onclick="setMFlr(3)" style="flex:1">' + lb("floor") + ' 3</button>'
+    + '</div>';
+
+  var cells = "";
+  for (var i = 0; i < SHOPS.length; i++) {
+    var s = SHOPS[i];
+    if (s.f !== mFlr) continue;
+    var cat = getCat(s.c);
+    var cls = isOpen(s.h) ? "mcell mcell-o" : "mcell mcell-c";
+    cells += '<div class="' + cls + '" onclick="setFFlr(\'' + s.f + '\');go(\'shops\')">'
+           + '<div class="mcell-ico">' + cat.e + '</div>'
+           + '<div class="mcell-n">' + escHtml(s.n) + '</div>'
+           + '<div class="mcell-p">' + s.p + '</div></div>';
+  }
+  for (var j = 0; j < SVCS.length; j++) {
+    var sv = SVCS[j];
+    if (sv.f !== mFlr) continue;
+    cells += '<div class="mcell mcell-s">'
+           + '<div class="mcell-ico">' + sv.e + '</div>'
+           + '<div class="mcell-n">' + escHtml(sv.n) + '</div>'
+           + '<div class="mcell-p">' + sv.p + '</div></div>';
+  }
+  if (!cells) cells = '<div style="grid-column:span 4;text-align:center;color:#9ca3af;padding:20px">واحدی ثبت نشده</div>';
+
+  return shdr(lb("map"))
+    + ftabs
+    + '<div class="card" style="padding:16px;margin-bottom:12px">'
+    + '<div style="background:#f8faff;border-radius:12px;padding:14px;border:2px dashed #bfdbfe">'
+    + '<div style="text-align:center;color:#1d4ed8;font-weight:700;font-size:13px;margin-bottom:12px">طبقه ' + mFlr + ' — نقشه واحدها</div>'
+    + '<div class="mgrid">' + cells + '</div>'
+    + '</div></div>'
+    + '<div class="legend">'
+    + '<span><span class="leg" style="background:#dbeafe;border:1px solid #93c5fd"></span>باز</span>'
+    + '<span><span class="leg" style="background:#f3f4f6;border:1px solid #e5e7eb"></span>بسته</span>'
+    + '<span><span class="leg" style="background:#ecfdf5;border:1px solid #6ee7b7"></span>خدمات</span>'
+    + '</div>';
+}
+
+// ---- VIDEOS ----
+function renderVideos() {
+  var html = shdr(lb("videos"));
+  if (!VIDS.length) return html + '<div class="empty">کلیپی موجود نیست</div>';
+  for (var i = 0; i < VIDS.length; i++) {
+    var v = VIDS[i];
+    html += '<div class="card" style="margin-bottom:16px">'
+          + '<iframe src="' + escHtml(v.u) + '" style="width:100%;height:200px;border:none;display:block" allowfullscreen></iframe>'
+          + '<div style="padding:10px 14px;font-weight:500;font-size:13px">' + escHtml(v.n) + '</div>'
+          + '</div>';
+  }
+  return html;
+}
+
+// ---- ABOUT ----
+function renderAbout() {
+  return '<div class="card" style="margin-bottom:12px">'
+    + '<div style="text-align:center;padding:24px 16px">'
+    + '<div style="font-size:56px;margin-bottom:12px">🐬</div>'
+    + '<div style="font-weight:700;color:#1e3a8a;font-size:20px;margin-bottom:8px">پاساژ دودلفین</div>'
+    + '<div style="color:#4b5563;font-size:13px;line-height:1.8">' + escHtml(ABOUT.desc) + '</div>'
+    + '</div></div>'
+    + '<div class="sgrid">'
+    + '<div class="card scrd"><div class="scrd-ico">📅</div><div class="scrd-val">' + ABOUT.b + '</div><div class="scrd-lbl">' + lb("founded") + '</div></div>'
+    + '<div class="card scrd"><div class="scrd-ico">🏪</div><div class="scrd-val">' + ABOUT.tot + '</div><div class="scrd-lbl">' + lb("totalU") + '</div></div>'
+    + '</div>'
+    + '<div class="card" style="padding:16px">'
+    + '<div style="font-weight:700;color:#1e3a8a;font-size:13px;margin-bottom:12px">' + lb("contact") + '</div>'
+    + '<div class="ph">📞 ' + ABOUT.ph + '</div>'
+    + '<div class="ph">📍 ' + escHtml(ABOUT.addr) + '</div>'
+    + '</div>';
+}
+
+// ---- LOGIN ----
+function renderLogin() {
+  return '<div class="card lbox">'
+    + '<div class="lico">🔐</div>'
+    + '<div class="ltitle">' + lb("panel") + '</div>'
+    + '<input class="inp" type="password" id="pw" placeholder="' + lb("pass") + '" onkeydown="if(event.key===\'Enter\')doLogin()">'
+    + '<div class="lerr" id="perr">' + lb("badpw") + '</div>'
+    + '<button class="btn-add" onclick="doLogin()">' + lb("login") + '</button>'
+    + '<div class="lhint">رمز پیش‌فرض: admin1234</div>'
+    + '</div>';
+}
+
+// ---- ADMIN ----
+function renderAdmin() {
+  var tabs = '<div class="tabs">'
+    + '<button class="tab' + (aTab === "shops" ? " act" : "") + '" onclick="setATab(\'shops\')">🏪 ' + lb("mSh") + '</button>'
+    + '<button class="tab' + (aTab === "videos" ? " act" : "") + '" onclick="setATab(\'videos\')">🎬 ' + lb("mVd") + '</button>'
+    + '<button class="tab' + (aTab === "offers" ? " act" : "") + '" onclick="setATab(\'offers\')">🎯 ' + lb("mOf") + '</button>'
+    + '</div>';
+
+  var body = "";
+
+  if (aTab === "shops") {
+    body += '<button class="btn-add" onclick="togNwSh()">+ ' + lb("add") + ' مغازه</button>';
+    if (nwSh) {
+      body += '<div class="card form">'
+            + '<input class="inp" id="ns-n" placeholder="نام مغازه">'
+            + '<select class="inp" id="ns-c">';
+      for (var i = 0; i < CATS.length; i++) {
+        body += '<option value="' + CATS[i].id + '">' + CATS[i].n + '</option>';
+      }
+      body += '</select>'
+            + '<select class="inp" id="ns-f">'
+            + '<option value="1">طبقه ۱</option>'
+            + '<option value="2">طبقه ۲</option>'
+            + '<option value="3">طبقه ۳</option>'
+            + '</select>'
+            + '<input class="inp" id="ns-p" placeholder="پلاک (A-101)">'
+            + '<input class="inp" id="ns-h" placeholder="ساعت: 10-21">'
+            + '<input class="inp" id="ns-ph" placeholder="تلفن">'
+            + '<div class="frow">'
+            + '<button class="btn-sv" onclick="saveNwSh()">' + lb("save") + '</button>'
+            + '<button class="btn-cn" onclick="togNwSh()">' + lb("cancel") + '</button>'
+            + '</div></div>';
+    }
+    for (var j = 0; j < SHOPS.length; j++) {
+      var s = SHOPS[j];
+      if (edId === s.id) {
+        body += '<div class="card form">'
+              + '<input class="inp" id="es-n" value="' + escHtml(s.n) + '">'
+              + '<input class="inp" id="es-h" value="' + escHtml(s.h) + '">'
+              + '<input class="inp" id="es-ph" value="' + escHtml(s.ph) + '">'
+              + '<div class="frow">'
+              + '<button class="btn-sv" onclick="saveEd(' + s.id + ')">' + lb("save") + '</button>'
+              + '<button class="btn-cn" onclick="setEdId(null)">' + lb("cancel") + '</button>'
+              + '</div></div>';
+      } else {
+        body += '<div class="card" style="margin-bottom:8px"><div class="adm-row">'
+              + '<div><div class="adm-name">' + escHtml(s.n) + '</div>'
+              + '<div class="adm-sub">طبقه ' + s.f + ' — ' + s.p + '</div></div>'
+              + '<div class="adm-btns">'
+              + '<button class="btn-e" onclick="setEdId(' + s.id + ')">' + lb("edit") + '</button>'
+              + '<button class="btn-d" onclick="delSh(' + s.id + ')">' + lb("del") + '</button>'
+              + '</div></div></div>';
+      }
+    }
+  }
+
+  if (aTab === "videos") {
+    body += '<button class="btn-add" onclick="togNwVd()">+ ' + lb("add") + ' کلیپ</button>';
+    if (nwVd) {
+      body += '<div class="card form">'
+            + '<input class="inp" id="nv-n" placeholder="عنوان کلیپ">'
+            + '<input class="inp" id="nv-u" placeholder="لینک YouTube">'
+            + '<div class="frow">'
+            + '<button class="btn-sv" onclick="saveNwVd()">' + lb("save") + '</button>'
+            + '<button class="btn-cn" onclick="togNwVd()">' + lb("cancel") + '</button>'
+            + '</div></div>';
+    }
+    for (var k = 0; k < VIDS.length; k++) {
+      var v = VIDS[k];
+      body += '<div class="card" style="margin-bottom:8px"><div class="adm-row">'
+            + '<span class="adm-name" style="flex:1">' + escHtml(v.n) + '</span>'
+            + '<button class="btn-d" onclick="delVd(' + v.id + ')">' + lb("del") + '</button>'
+            + '</div></div>';
+    }
+  }
+
+  if (aTab === "offers") {
+    body += '<button class="btn-add" onclick="togNwOf()">+ ' + lb("add") + ' پیشنهاد</button>';
+    if (nwOf) {
+      body += '<div class="card form">'
+            + '<input class="inp" id="no-s" placeholder="نام مغازه">'
+            + '<input class="inp" id="no-d" placeholder="توضیح پیشنهاد">'
+            + '<input class="inp" id="no-p" type="number" placeholder="درصد تخفیف">'
+            + '<input class="inp" id="no-e" placeholder="تاریخ انقضا">'
+            + '<div class="frow">'
+            + '<button class="btn-sv" onclick="saveNwOf()">' + lb("save") + '</button>'
+            + '<button class="btn-cn" onclick="togNwOf()">' + lb("cancel") + '</button>'
+            + '</div></div>';
+    }
+    for (var m = 0; m < OFFERS.length; m++) {
+      var o = OFFERS[m];
+      body += '<div class="card" style="margin-bottom:8px"><div class="adm-row">'
+            + '<div><div class="adm-name">' + escHtml(o.s) + '</div>'
+            + '<div class="adm-sub">' + o.pct + '% — ' + escHtml(o.d) + '</div></div>'
+            + '<button class="btn-d" onclick="delOf(' + o.id + ')">' + lb("del") + '</button>'
+            + '</div></div>';
+    }
+  }
+
+  return '<div class="adm-hdr">'
+    + '<div class="adm-title">⚙️ ' + lb("panel") + '</div>'
+    + '<button class="btn-red" onclick="doLogout()">' + lb("logout") + '</button>'
+    + '</div>'
+    + tabs + body;
+}
+
+// ---- SHARED ----
+function shdr(title) {
+  return '<div class="shdr">'
+    + '<button class="btn-back" onclick="go(\'home\')">← ' + lb("back") + '</button>'
+    + '<span class="shdr-title">' + title + '</span>'
+    + '</div>';
+}
+
+// =========================================
+// ACTIONS
+// =========================================
+function go(p) {
+  pg = p;
+  render();
+}
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.setAttribute("dir", l === "en" ? "ltr" : "rtl");
+  document.querySelectorAll(".lang").forEach(function(b) { b.classList.remove("act"); });
+  event.target.classList.add("act");
+  render();
+}
+
+function setFCat(v) { fCat = v; render(); }
+function setFFlr(v) { fFlr = v; render(); }
+function setMFlr(v) { mFlr = v; render(); }
+function setATab(v) { aTab = v; render(); }
+function setEdId(v) { edId = v; render(); }
+
+function doRate(id, stars) {
+  for (var i = 0; i < SHOPS.length; i++) {
+    if (SHOPS[i].id === id) {
+      var s = SHOPS[i];
+      s.r = Math.round(((s.r * s.rc) + stars) / (s.rc + 1) * 10) / 10;
+      s.rc++;
+      break;
+    }
+  }
+  render();
+}
+
+function doShare(id) {
+  var url = location.href + "?shop=" + id;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(function() { alert("لینک کپی شد!"); });
+  } else {
+    alert(url);
+  }
+}
+
+function onSearch(q) {
+  var drop = document.getElementById("srch-drop");
+  q = q.trim();
+  if (q.length < 2) { drop.style.display = "none"; return; }
+
+  var res = [];
+  for (var i = 0; i < SHOPS.length; i++) {
+    if (SHOPS[i].n.indexOf(q) >= 0) res.push(SHOPS[i]);
+  }
+  for (var j = 0; j < SVCS.length; j++) {
+    if (SVCS[j].n.indexOf(q) >= 0) res.push(SVCS[j]);
+  }
+
+  if (!res.length) {
+    drop.innerHTML = '<div style="padding:14px;text-align:center;color:#9ca3af;font-size:13px">' + lb("noRes") + '</div>';
+  } else {
+    var html = "";
+    for (var k = 0; k < res.length; k++) {
+      var r = res[k];
+      html += '<button class="srch-item" onclick="clearSearch();go(\'shops\')">'
+            + '<span style="font-weight:600;font-size:13px;color:#1f2937">' + escHtml(r.n) + '</span>'
+            + '<span style="font-size:11px;color:#60a5fa">طبقه ' + (r.f || "") + '</span>'
+            + '</button>';
+    }
+    drop.innerHTML = html;
+  }
+  drop.style.display = "block";
+}
+
+function clearSearch() {
+  var inp = document.getElementById("srch");
+  var drop = document.getElementById("srch-drop");
+  if (inp) inp.value = "";
+  if (drop) drop.style.display = "none";
+}
+
+function doLogin() {
+  var pw = document.getElementById("pw");
+  var err = document.getElementById("perr");
+  if (pw && pw.value === "admin1234") {
+    isAdm = true;
+    render();
+  } else {
+    if (err) err.style.display = "block";
+  }
+}
+
+function doLogout() { isAdm = false; go("home"); }
+
+function togNwSh() { nwSh = !nwSh; render(); }
+function togNwVd() { nwVd = !nwVd; render(); }
+function togNwOf() { nwOf = !nwOf; render(); }
+
+function saveNwSh() {
+  var n = document.getElementById("ns-n").value.trim();
+  if (!n) return;
+  SHOPS.push({
+    id: Date.now(),
+    n: n,
+    c: document.getElementById("ns-c").value,
+    f: parseInt(document.getElementById("ns-f").value),
+    p: document.getElementById("ns-p").value,
+    h: document.getElementById("ns-h").value,
+    ph: document.getElementById("ns-ph").value,
+    r: 0, rc: 0
+  });
+  nwSh = false;
+  render();
+}
+
+function saveEd(id) {
+  for (var i = 0; i < SHOPS.length; i++) {
+    if (SHOPS[i].id === id) {
+      var nn = document.getElementById("es-n").value;
+      var nh = document.getElementById("es-h").value;
+      var np = document.getElementById("es-ph").value;
+      if (nn) SHOPS[i].n = nn;
+      if (nh) SHOPS[i].h = nh;
+      if (np) SHOPS[i].ph = np;
+      break;
+    }
+  }
+  edId = null;
+  render();
+}
+
+function delSh(id) {
+  if (!confirm("حذف شود؟")) return;
+  var arr = [];
+  for (var i = 0; i < SHOPS.length; i++) {
+    if (SHOPS[i].id !== id) arr.push(SHOPS[i]);
+  }
+  SHOPS = arr;
+  render();
+}
+
+function saveNwVd() {
+  var n = document.getElementById("nv-n").value.trim();
+  var u = document.getElementById("nv-u").value.trim();
+  if (!n || !u) return;
+  if (u.indexOf("watch?v=") >= 0) u = u.replace("watch?v=", "embed/");
+  VIDS.push({ id: Date.now(), n: n, u: u });
+  nwVd = false;
+  render();
+}
+
+function delVd(id) {
+  var arr = [];
+  for (var i = 0; i < VIDS.length; i++) {
+    if (VIDS[i].id !== id) arr.push(VIDS[i]);
+  }
+  VIDS = arr;
+  render();
+}
+
+function saveNwOf() {
+  var s = document.getElementById("no-s").value.trim();
+  var p = parseInt(document.getElementById("no-p").value);
+  if (!s || !p) return;
+  OFFERS.push({
+    id: Date.now(), s: s,
+    d: document.getElementById("no-d").value,
+    pct: p,
+    exp: document.getElementById("no-e").value
+  });
+  nwOf = false;
+  render();
+}
+
+function delOf(id) {
+  var arr = [];
+  for (var i = 0; i < OFFERS.length; i++) {
+    if (OFFERS[i].id !== id) arr.push(OFFERS[i]);
+  }
+  OFFERS = arr;
+  render();
+}
+
+// =========================================
+// INIT
+// =========================================
+// Hide splash after 2.5s
+setTimeout(function() {
+  var sp = document.getElementById("splash");
+  sp.style.opacity = "0";
+  setTimeout(function() {
+    sp.style.display = "none";
+  }, 600);
+}, 2500);
+
+// Close search on outside click
+document.addEventListener("click", function(e) {
+  var drop = document.getElementById("srch-drop");
+  var inp  = document.getElementById("srch");
+  if (drop && inp && e.target !== inp && !drop.contains(e.target)) {
+    drop.style.display = "none";
+  }
+});
+
+// First render
+render();
+</script>
+</body>
+</html>
